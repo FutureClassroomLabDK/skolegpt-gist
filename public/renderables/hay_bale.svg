@@ -1,0 +1,10 @@
+<svg viewBox="0 0 64 40" version="1.1" id="svg8" xmlns="http://www.w3.org/2000/svg">
+  <defs id="defs8"></defs>
+  
+  <g transform="matrix(1.3333,0,0,1.3333,-10.6664,-23.9997)" id="g7">
+    <rect x="8" y="18" width="48" height="30" rx="8" ry="8" fill="#fde68a" id="rect1"></rect>
+    <rect x="8" y="18" width="48" height="30" rx="8" ry="8" fill="none" stroke="#f59e0b" stroke-width="2" id="rect2" style="stroke:none"></rect>
+    <line x1="8" y1="28" x2="56" y2="28" stroke="#f59e0b" stroke-width="2" id="line2" style="stroke:#84b5fa;stroke-opacity:1;fill:#f59e0b;fill-opacity:1;stroke-width:0.99501002;stroke-dasharray:none"></line>
+    <line x1="8.0017805" y1="38.699677" x2="56.001778" y2="38.699677" stroke="#f59e0b" stroke-width="2" id="line2-9" style="fill:#f59e0b;fill-opacity:1;stroke:#84b5fa;stroke-width:0.99501;stroke-dasharray:none;stroke-opacity:1"></line>
+  </g>
+</svg>

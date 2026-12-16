@@ -1,0 +1,156 @@
+{
+  "title": "Bowling Ball and Feather Drop",
+  "description": "A bowling ball (5 kg) and a feather (10 g) are dropped together from 2 m. Run it twice. First turn the Air resistance switch off: only gravity acts, and the two land together after about 0.64 s, as in the famous vacuum-chamber demonstration. Then turn the switch on. Each object now shows three arrows: its weight (F_g), the drag of the air (F_d), and the net force (F_net), which is the two added together. Drag grows with speed. On the ball it stays tiny beside a 49 N weight, so the ball keeps speeding up and lands at about 6 m/s, almost exactly as it did without air. On the feather, drag grows until it is as large as the weight. The two arrows are then the same length, the net force arrow disappears, and the feather stops speeding up: it drifts down at a steady 1.6 m/s, its terminal velocity, and lands about 0.7 s after the ball. Terminal velocity does not mean gravity has switched off. Gravity is still pulling; drag is exactly cancelling it. On the graphs, the feather's velocity line goes flat and its acceleration climbs to zero, while the ball's acceleration stays near -9.8 m/s². Things to try: predict which lands first before each run, and ask why a heavier object is affected less by the same air.",
+  "environment": {
+    "walls": [
+      "bottom"
+    ],
+    "gravity": 9.8,
+    "unit": "m",
+    "pixelsPerUnit": 280,
+    "physicsEngine": "rapier",
+    "airResistance": {
+      "enabled": true,
+      "airDensity": 1.225
+    }
+  },
+  "objects": [
+    {
+      "id": "bowling_ball",
+      "x": 0.6,
+      "y": 2,
+      "width": 0.1,
+      "height": 0.1,
+      "svg": "bowling_ball",
+      "mass": 5,
+      "restitution": 0.3,
+      "dragCoefficient": 0.4,
+      "showVectors": [
+        "force-gravity",
+        "force-drag",
+        "force-net"
+      ]
+    },
+    {
+      "id": "feather",
+      "x": 1,
+      "y": 2,
+      "width": 0.04,
+      "height": 0.1,
+      "svg": "feather",
+      "mass": 0.01,
+      "restitution": 0.1,
+      "dragCoefficient": 0.6,
+      "referenceArea": 0.1,
+      "angle": 90,
+      "showVectors": [
+        "force-gravity",
+        "force-drag",
+        "force-net"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "toggle",
+      "label": "Air resistance",
+      "targetObj": "environment",
+      "property": "airResistance.enabled",
+      "defaultValue": true
+    },
+    {
+      "type": "slider",
+      "label": "Bowling Ball Initial Velocity",
+      "targetObj": "bowling_ball",
+      "property": "velocity.y",
+      "min": -10,
+      "max": 10,
+      "step": 0.5,
+      "defaultValue": 0
+    }
+  ],
+  "outputs": [
+    {
+      "title": "Bowling Ball",
+      "values": [
+        {
+          "label": "Velocity Y",
+          "targetObj": "bowling_ball",
+          "property": "velocity.y",
+          "unit": "m/s"
+        },
+        {
+          "label": "Acceleration Y",
+          "targetObj": "bowling_ball",
+          "property": "acceleration.y",
+          "unit": "m/s²"
+        }
+      ]
+    },
+    {
+      "title": "Feather",
+      "values": [
+        {
+          "label": "Velocity Y",
+          "targetObj": "feather",
+          "property": "velocity.y",
+          "unit": "m/s"
+        },
+        {
+          "label": "Acceleration Y",
+          "targetObj": "feather",
+          "property": "acceleration.y",
+          "unit": "m/s²"
+        }
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "type": "line",
+      "title": "Velocity Over Time",
+      "yAxisRange": {
+        "min": -5,
+        "max": 5
+      },
+      "yAxisLabel": "Velocity Y (m/s)",
+      "lines": [
+        {
+          "label": "Bowling Ball",
+          "targetObj": "bowling_ball",
+          "property": "velocity.y",
+          "color": "#34495e"
+        },
+        {
+          "label": "Feather",
+          "targetObj": "feather",
+          "property": "velocity.y",
+          "color": "#2ecc71"
+        }
+      ]
+    },
+    {
+      "type": "line",
+      "title": "Acceleration Over Time",
+      "yAxisRange": {
+        "min": -12,
+        "max": 2
+      },
+      "yAxisLabel": "Acceleration Y (m/s²)",
+      "lines": [
+        {
+          "label": "Bowling Ball",
+          "targetObj": "bowling_ball",
+          "property": "acceleration.y",
+          "color": "#34495e"
+        },
+        {
+          "label": "Feather",
+          "targetObj": "feather",
+          "property": "acceleration.y",
+          "color": "#2ecc71"
+        }
+      ]
+    }
+  ]
+}
